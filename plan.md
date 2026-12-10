@@ -34,9 +34,14 @@ One object, saved as JSON under the key "miniKhata":
   digits). Missing or undefined savedData gives an empty khata.
 - addCustomer({ name, phone, limit }): R1, R6. Trim name and phone, then check
   name, phone, duplicate phone, limit, in that order.
-- addUdhaar(phone, amount, date): R2, R3, R4, R6. Checks in order: customer
-  exists, amount is a whole number above 0, date matches YYYY-MM-DD digits, then
-  the limit. No month or day range check (decision).
+- addUdhaar(phone, amount, date): R2, R3, R4, R6, R8. Checks in order: customer
+  exists, amount is a whole number above 0, date matches YYYY-MM-DD digits, one
+  udhaar is at most MAX_UDHAAR, then the limit. No month or day range check
+  (decision).
+- MAX_UDHAAR: one named constant, `const MAX_UDHAAR = 2000;`, used by the R8
+  check and its message. Exactly 2,000 is allowed. Refused with "Cannot add
+  2001: one udhaar can be at most 2000." so the message shows the amount and
+  the cap.
 - addPayment(phone, amount, date): R2, R3, R5, R6. Same order, limit check
   replaced by balance check.
 - getBalance(phone): R3. Sums udhaar minus payments. Unknown phone gives 0.

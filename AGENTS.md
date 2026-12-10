@@ -24,7 +24,8 @@
 - The three "add" functions return `{ ok: true }` or `{ ok: false, error: "clear message" }`
 
 ## My rules (add 3 to 5 of your own)
-Write rules about HOW AI should work, not new features.
--
--
--
+- Build only what client-brief.md asks for. No extra features.
+- Never edit client-brief.md. If something in it looks wrong or unclear, ask me.
+- In logic.js, check all inputs first and change data last, so a refused call changes nothing.
+- Error messages must be short, plain English a shopkeeper understands, and include the numbers (for example the limit and the balance).
+- If a test fails, tell me whether the spec or the code is wrong before you change anything.

@@ -26,7 +26,7 @@ instead of paper and always knows who owes how much.
   message. When several inputs are wrong, report only the first, in this order:
   customer, then amount, then date.
 - R7: The data is still there after refreshing the page.
-- R8: A single udhaar cannot be more than Rs 2,000. Exactly 2,000 is allowed.
+- R8: A single udhaar cannot be more than Rs 5,000. Exactly 5,000 is allowed.
 
 ## Edge cases
 Every case below is covered by the rule it names.
@@ -44,10 +44,10 @@ balance at the limit that is paid down has room again. A payment over the balanc
 is refused; a payment equal to the balance is accepted. Unknown phone:
 addUdhaar and addPayment are refused with "Customer not found"; getBalance gives 0.
 
-One udhaar, R8: 2,000 is accepted and 2,001 is refused. The cap is on each single
-udhaar, so 2,001 is refused even when the balance is 0 and the limit is higher.
-The message shows the amount and the cap, for example "Cannot add 2001: one
-udhaar can be at most 2000."
+One udhaar, R8: 5,000 is accepted and 5,001 is refused. The cap is on each single
+udhaar, so 5,001 is refused even when the balance is 0 and the limit is higher.
+The message shows the amount and the cap, for example "Cannot add 5001: one
+udhaar can be at most 5000."
 
 Date: missing, or not YYYY-MM-DD digits, is refused (the format comes from the
 addUdhaar signature in AGENTS.md; no rule in client-brief.md covers it).

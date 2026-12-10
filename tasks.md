@@ -53,9 +53,9 @@ Write 5 to 8 tasks. Each one needs its rule numbers and a check.
       an empty list and a message, no crash. tests.html shows 8 of 8, and
       logic.js has no document or localStorage reference.
 
-- [ ] Task 9 (R8): the 2,000 cap on one udhaar in addUdhaar, through the
+- [x] Task 9 (R8): the 5,000 cap on one udhaar in addUdhaar, through the
       MAX_UDHAAR constant.
-      Check: udhaar 2,000 is accepted; 2,001 is refused with "Cannot add 2001:
-      one udhaar can be at most 2000." and the balance stays the same, even when
-      the limit is higher. A bad date with 2,001 reports the date first. T1 to
+      Check: udhaar 5,000 is accepted; 5,001 is refused with "Cannot add 5001:
+      one udhaar can be at most 5000." and the balance stays the same, even when
+      the limit is higher. A bad date with 5,001 reports the date first. T1 to
       T8 stay green.

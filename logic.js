@@ -14,6 +14,9 @@ function isDateShaped(date) {
   return typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date);
 }
 
+// R8: one udhaar can be at most Rs 5,000. Exactly 5,000 is allowed.
+const MAX_UDHAAR = 5000;
+
 function createKhata(savedData) {
   const customers = [];
 
@@ -111,8 +114,9 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
-  // R2, R3, R4, R6: check the customer, amount and date first, then the limit.
-  // Exactly at the limit is allowed; the limit is on the current balance.
+  // R2, R3, R4, R6, R8: check the customer, amount and date first, then the
+  // 5,000 cap on one udhaar, then the limit. Exactly at the cap and exactly at
+  // the limit are allowed; the limit is on the current balance.
   function addUdhaar(phone, amount, date) {
     const customer = findCustomer(phone);
     if (customer === null) {
@@ -126,6 +130,12 @@ function createKhata(savedData) {
         return { ok: false, error: 'Date must look like 2026-12-01, not "' + date + '".' };
       }
       return { ok: false, error: "Enter the date as YYYY-MM-DD, like 2026-12-01." };
+    }
+    if (amount > MAX_UDHAAR) {
+      return {
+        ok: false,
+        error: "Cannot add " + amount + ": one udhaar can be at most " + MAX_UDHAAR + "."
+      };
     }
     const balance = sumEntries(customer);
     if (balance + amount > customer.limit) {

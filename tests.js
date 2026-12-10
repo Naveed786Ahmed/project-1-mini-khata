@@ -27,5 +27,11 @@ test("T8 (R3) Two customers have separate balances", () => {
   equal(k.getBalance("0300-1"), 700, "Ahmed"); equal(k.getBalance("0300-2"), 200, "Sara");
 });
 
-// MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+test("T9 (R8) A single udhaar of exactly 5,000 is accepted", () => {
+  const k = shop(); accepted(k.addCustomer({ name: "Big", phone: "0300-9", limit: 20000 }));
+  accepted(k.addUdhaar("0300-9", 5000, "2026-12-01")); equal(k.getBalance("0300-9"), 5000, "Balance");
+});
+test("T10 (R8) A single udhaar of 5,001 is refused", () => {
+  const k = shop(); accepted(k.addCustomer({ name: "Big", phone: "0300-9", limit: 20000 }));
+  refused(k.addUdhaar("0300-9", 5001, "2026-12-01")); equal(k.getBalance("0300-9"), 0, "Balance");
+});
